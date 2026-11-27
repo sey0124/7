@@ -1,0 +1,412 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111b3d"><meta name="description" content="7차시 Google Forms × Gemini × Google Sheets 수업 실습자료와 프롬프트, 가상 응답데이터, 선택 실습 다섯 가지"><title>7차시 | AI로 설문·신청서 만들고 응답 자동 분석하기</title>
+<style>
+:root{--navy:#111b3d;--navy2:#1d2857;--purple:#6850c3;--blue:#3368c7;--cyan:#23b9d5;--ink:#1b2743;--muted:#5a6681;--line:#dde4f1;--bg:#f4f7fc;--white:#fff;--shadow:0 9px 30px rgba(19,35,81,.06)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);font:16px/1.72 Pretendard,'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:var(--ink);word-break:keep-all}a{color:#3159bc;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #21b0d5;outline-offset:3px}h1,h2,h3,p{margin-top:0}.layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:#fff;padding:24px 17px;border-right:1px solid var(--line);z-index:6}.logo{display:flex;align-items:center;gap:12px;font-weight:850;font-size:16px;color:#243366;margin-bottom:22px}.logo-mark{font-weight:900;font-size:16px;color:#fff;background:linear-gradient(135deg,#39338e,#7258d0);border-radius:12px;min-width:44px;height:44px;display:grid;place-items:center}.nav-heading{font-weight:800;letter-spacing:.1em;font-size:11px;color:#8c96aa;margin:20px 12px 7px}.nav-link{display:flex;gap:10px;align-items:center;border-radius:11px;padding:10px 12px;color:#30405f;font-size:13px;font-weight:700}.nav-count{color:#7c84a0;font-size:11px;min-width:19px}.nav-link:hover,.nav-link.active{background:#eaf0fd;color:#393caf;text-decoration:none}.nav-link.active .nav-count{color:#4749ac}.search-area{position:relative}.search-area input{width:100%;border:1px solid #c9d5e9;background:#f8faff;border-radius:13px;min-height:45px;padding:11px 12px;font-size:13px;color:var(--ink)}.search-help{color:#7c86a0;font-size:11px;margin:5px 5px 0}.sidebar-actions{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;display:grid;gap:8px}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #cdd6e9;border-radius:11px;background:#fff;color:#2b3858;font-size:13px;font-weight:800;min-height:42px;padding:9px 13px;text-align:center}.button:hover,.small-button:hover{background:#f1f3fd}.button.primary,.small-button.accent{background:#5045b9;color:#fff;border-color:#5045b9}.button.primary:hover,.small-button.accent:hover{background:#40369d}.main{min-width:0}.hero{position:relative;isolation:isolate;overflow:hidden;padding:56px clamp(24px,5vw,72px) 48px;background:linear-gradient(115deg,#111a3d 0%,#1a2755 65%,#25346f 100%);color:#fff}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}.hero:before{width:330px;height:330px;right:-115px;top:-160px;background:#594bc0;opacity:.68}.hero:after{width:280px;height:280px;right:14%;bottom:-245px;background:#0b9acb;opacity:.42}.overline{letter-spacing:.12em;font-size:12px;font-weight:900;color:#7adcf1;margin-bottom:14px}.hero h1{font-size:clamp(32px,4.3vw,51px);letter-spacing:-.045em;line-height:1.24;margin-bottom:16px;max-width:820px}.hero p{color:#dce6fa;max-width:790px;line-height:1.8;margin-bottom:24px}.chips,.pill-row{display:flex;gap:8px;flex-wrap:wrap}.chips span{font-size:12px;border:1px solid #8198c7;border-radius:100px;padding:5px 12px;background:#ffffff13;font-weight:750}.content{max-width:1250px;margin:auto;padding:27px clamp(18px,4vw,52px) 70px}.top-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:22px}.top-controls .info{margin-left:auto;color:#69758b;font-size:12px}.lesson{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:clamp(20px,3.3vw,34px);margin-bottom:21px;scroll-margin-top:22px}.section-title{border-bottom:1px solid #e7ebf4;padding-bottom:18px;margin-bottom:22px}.eyebrow{font-size:12px;font-weight:900;color:#6a51bd;letter-spacing:.035em}.section-title h2{margin:7px 0 8px;font-size:clamp(25px,2.6vw,33px);letter-spacing:-.04em;line-height:1.34}.section-title p{color:var(--muted);font-size:14px;margin:0;max-width:880px}.grid{display:grid;gap:13px;margin:15px 0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.mini-card{border:1px solid #dfe5f1;border-radius:14px;background:#fafbff;padding:16px;min-width:0;margin:4px 0}.mini-card h3{font-size:17px;margin:4px 0 4px}.mini-card strong{font-size:15px}.mini-card p{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.65}.mini-icon{font-weight:900;color:#6150c1;font-size:12px}.subhead{font-size:19px;letter-spacing:-.02em;margin:29px 0 12px}.pill{font-size:12px;font-weight:750;border-radius:100px;background:#eef1fd;color:#414d99;padding:6px 11px}.muted{color:var(--muted)}.small{font-size:12px}.table-wrap{overflow-x:auto;border:1px solid #e1e7f1;border-radius:13px;margin:14px 0}table{border-collapse:collapse;width:100%;min-width:610px;font-size:13px}th,td{text-align:left;border-bottom:1px solid #e6ebf4;padding:11px 12px;vertical-align:top}th{background:#eff3fb;color:#283c64;font-weight:850;white-space:nowrap}tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#fcfdff}.prompt-card{border:1px solid #dbe2f2;border-radius:17px;padding:18px;margin:20px 0;background:#fff}.block-top{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.prompt-label{font-weight:850;font-size:15px;color:#2b3757;display:flex;align-items:center;gap:8px}.dot{display:inline-block;background:#684fbd;border-radius:100%;width:8px;height:8px}.small-button{font-weight:850;border:1px solid #ccd6e8;border-radius:10px;min-height:35px;padding:7px 12px;font-size:12px;background:#fff;color:#263959}.small-button.copied{background:#def7ed;border-color:#78d9b1;color:#147b54}.prompt-text{font:13.5px/1.78 Pretendard,'Malgun Gothic',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;background:#f5f7fd;border:1px solid #e4e9f5;border-radius:12px;padding:17px;margin:13px 0 0;color:#24314d;max-height:none}.notice{background:#f2f1fc;border-left:4px solid #6955bd;border-radius:0 12px 12px 0;padding:16px 18px;margin:20px 0;font-size:13px;color:#3b4563}.notice strong{color:#3d338e;margin-right:5px}.flow-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px;background:#f6f8ff;border-radius:14px;padding:14px;margin:18px 0;font-size:12px;font-weight:800}.flow-line span{background:white;border:1px solid #dce4f4;border-radius:10px;padding:9px 11px}.flow-line b{color:#7a86b8}.link-row,.inline-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:14px 0}.external{display:inline-block;background:#edf2ff;border-radius:11px;padding:9px 12px;font-size:13px;font-weight:800}.mission{margin:20px 0;border:1px solid #afe1e9;background:#eefafd;border-radius:14px;padding:17px}.mission-title{font-size:14px;font-weight:900;color:#125d71}.mission p{font-size:13px;margin:8px 0}.answer{background:#fff;border:1px solid #d3e1ef;border-radius:10px;padding:11px 14px;margin-top:11px}.answer summary{font-size:13px;font-weight:850;cursor:pointer;color:#2e4673}.answer p{color:#42516c}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:20px 0}.stat{background:#f1f4fd;border:1px solid #e0e6f4;border-radius:14px;padding:17px}.stat small{display:block;color:#64718e;font-size:12px}.stat b{font-size:clamp(20px,2.3vw,28px);color:#253868}.bar-chart{display:grid;gap:12px;max-width:740px;margin:15px 0}.bar-chart>div{display:grid;grid-template-columns:100px 1fr 24px;align-items:center;gap:12px;font-size:12px}.bar-chart span{color:#54617b}.bar-chart i{height:15px;background:linear-gradient(90deg,#6451bd,#2f95c8);width:var(--p);border-radius:99px;min-width:0}.bar-chart b{font-size:13px}.option-card{border:1px solid #d9e2f0;border-radius:18px;padding:21px;margin:20px 0;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(145deg,#6f5bc7,#a4c8e1) border-box}.option-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}.option-heading h3{font-size:22px;margin:6px 0}.option-heading p{margin:0;color:var(--muted);font-size:14px}.number-badge{display:grid;place-items:center;align-self:start;width:40px;height:40px;flex-shrink:0;border-radius:12px;background:#eef0fc;color:#594eae;font-weight:900;font-size:16px}.choice-guide{background:#f5f7fd;border-radius:11px;padding:13px 16px;font-size:13px}.choice-guide strong{margin-right:9px}.option-card .prompt-card{background:#fdfdff}.check-item{border-bottom:1px solid #edf0f5;padding:11px 3px;display:flex;gap:11px;align-items:flex-start;font-size:14px}.check-item input{width:18px;height:18px;flex-shrink:0;accent-color:#6253c1;margin-top:3px}.check-item:has(input:checked) span{color:#62708d}.download-path{display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:#f3f6fd;border-radius:14px;padding:15px;font-size:13px;font-weight:800}.download-path span{border:1px solid #dce4f5;background:#fff;border-radius:10px;padding:9px 11px}.download-path b{color:#818da5}#progress{font-size:14px;color:#6557c0}.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.refs a{background:#f3f6fe;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700}.hidden-search{display:none!important}.search-result{color:#536788;font-size:12px;font-weight:700;margin:0 0 12px}.mobile-nav{display:none}.start-card .grid.two .mini-card{background:#f8faff}.start-card{border-top:4px solid #594bc2}.start-card h2{font-size:25px}.start-card p{font-size:14px;color:#596782}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,15px);z-index:40;background:#1d2948;color:#fff;padding:12px 20px;border-radius:11px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:1100px){.layout{grid-template-columns:235px minmax(0,1fr)}.sidebar{padding:20px 12px}.content{padding:23px 22px 60px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){.layout{display:block}.sidebar{display:none}.mobile-nav{display:block;position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line);padding:10px 16px}.mobile-nav summary{font-size:14px;font-weight:850;cursor:pointer}.mobile-nav .mobile-items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:10px 0 3px}.mobile-nav .mobile-items a{font-size:12px;color:#3c4a70;padding:8px;background:#f4f6fc;border-radius:8px}.hero{padding:36px 21px 31px}.hero h1{font-size:32px}.content{padding:18px 13px 45px}.lesson{padding:20px 16px;border-radius:15px}.grid.three{grid-template-columns:1fr}.top-controls .info{width:100%;margin:0}.refs{grid-template-columns:1fr}}@media(max-width:580px){body{font-size:14px}.grid.two{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.prompt-text{font-size:12.5px;padding:13px}.block-top .small-button{width:100%}.bar-chart>div{grid-template-columns:81px 1fr 20px;gap:8px}.flow-line{gap:5px}.flow-line span{padding:7px 8px}.download-path{font-size:12px}}@media print{body{background:#fff!important}.sidebar,.mobile-nav,.hero,.top-controls,.small-button,.sidebar-actions,.toast{display:none!important}.layout{display:block}.content{max-width:none;padding:0}.lesson{border:0;box-shadow:none;border-radius:0;padding:10px 0;margin:10px 0;break-inside:auto}.prompt-card,.mini-card,.option-card,.mission{break-inside:avoid}.answer{border:0}.section-title{break-after:avoid}table{font-size:11px}.prompt-text{max-height:none!important}.option-card{padding:12px}.download-path{background:white}}
+</style></head><body><div class="layout"><aside class="sidebar"><div class="logo"><div class="logo-mark">07</div><span>AI 업무자동화 실무<br><small style="font-size:11px;color:#7885a1;font-weight:750">수강생 실습 자료실</small></span></div><div class="search-area"><label for="search" class="visually-hidden">실습 및 프롬프트 검색</label><input id="search" type="search" placeholder="실습 · 프롬프트 검색" autocomplete="off"><div class="search-help">예: 만족도, 여행, 보고서, Forms</div></div><div class="nav-heading">차시 메뉴</div><a class="nav-link" href="#start"><span class="nav-count">◈</span>수업 시작</a><a class="nav-link" href="#theory"><span class="nav-count">01</span>01 · 기초 이론</a><a class="nav-link" href="#survey"><span class="nav-count">02</span>02 · 만족도 설문</a><a class="nav-link" href="#collect"><span class="nav-count">03</span>03 · 공유·응답</a><a class="nav-link" href="#connect"><span class="nav-count">04</span>04 · Sheets 연결</a><a class="nav-link" href="#analysis"><span class="nav-count">05</span>05 · Gemini 분석</a><a class="nav-link" href="#report"><span class="nav-count">06</span>06 · 보고서</a><a class="nav-link" href="#choices"><span class="nav-count">07</span>07 · 선택 실습 5가지</a><a class="nav-link" href="#advanced"><span class="nav-count">08</span>08 · 심화 프롬프트</a><a class="nav-link" href="#finish"><span class="nav-count">09</span>09 · 저장·점검</a><div class="sidebar-actions"><button type="button" class="button primary" id="download-prompts">↓ 전체 프롬프트 TXT</button><button type="button" class="button" id="download-main">↓ 가상 응답 10건 CSV</button><button type="button" class="button" id="print-page">⎙ 인쇄 · PDF로 저장</button></div></aside>
+<main class="main"><details class="mobile-nav"><summary>☰ 7차시 수업 메뉴 열기</summary><div class="mobile-items"><a href="#start">수업 시작</a><a href="#theory">01 · 기초 이론</a><a href="#survey">02 · 만족도 설문</a><a href="#collect">03 · 공유·응답</a><a href="#connect">04 · Sheets 연결</a><a href="#analysis">05 · Gemini 분석</a><a href="#report">06 · 보고서</a><a href="#choices">07 · 선택 실습 5가지</a><a href="#advanced">08 · 심화 프롬프트</a><a href="#finish">09 · 저장·점검</a></div></details>
+<header class="hero" id="start"><div class="overline">AI 업무자동화 실무 · LESSON 07</div><h1>AI로 설문·신청서 만들고<br>응답 자동 분석하기</h1><p>Google Forms로 정보를 수집하고 Google Sheets에 연결한 뒤, Gemini로 분석·차트·결과 보고서까지 완성하는 실습 페이지입니다.</p><div class="chips"><span>성인 초보자 · 2시간</span><span>필수 실습 + 선택 5가지</span><span>복사 버튼</span><span>연습용 데이터 다운로드</span><span>단일 HTML</span></div></header>
+<div class="content"><div class="top-controls"><a href="https://forms.google.com" class="button" target="_blank" rel="noopener noreferrer">Google Forms 열기 ↗</a><a href="https://sheets.google.com" class="button" target="_blank" rel="noopener noreferrer">Google Sheets 열기 ↗</a><a href="https://gemini.google.com" class="button" target="_blank" rel="noopener noreferrer">Gemini 열기 ↗</a><span class="info">외부 서비스 연결이 안 되어도 교안·예시자료는 열 수 있습니다.</span></div>
+<section class="lesson start-card" id="overview"><div class="section-title"><span class="eyebrow">오늘의 수업</span><h2>AI 기획 → Forms 제작 → Sheets 분석 → 업무 보고</h2><p>6차시의 Gemini × Google Sheets 학습을 이어받아, 응답 데이터를 실제로 모으고 다음 업무에 적용합니다.</p></div><div class="grid two"><div class="mini-card"><strong>필수 프로젝트</strong><p>생성형 AI 교육 만족도 설문 작성, 테스트 응답 수집, 시트 연결, AI 분석</p></div><div class="mini-card"><strong>선택 실습 5가지</strong><p>원데이 클래스 · 여행 날짜 · 모임 메뉴 · 교육 준비 · 업무 개선 아이디어</p></div></div><div class="inline-actions"><button type="button" class="small-button accent" data-download="questions">↓ 설문 8문항 CSV</button><button type="button" class="small-button" data-download="responses">↓ 분석 연습용 응답 10건</button><button type="button" class="small-button" id="download-all">↓ 전체 수업자료 TXT 다운로드</button></div><p class="muted small">이 웹페이지는 7차시 PPT의 수업 흐름과 프롬프트를 정리했습니다. 선택 실습의 가상 응답 파일은 웹페이지에 별도로 만든 연습용 자료입니다.</p></section>
+<div id="search-result" class="search-result" aria-live="polite" hidden></div>
+<section class="lesson" id="theory" data-index="01"><div class="section-title"><span class="eyebrow">PART 01 · 핵심 이론</span><h2>AI 설문 업무자동화의 기본 원리</h2><p>설문을 만드는 것보다, 필요한 정보를 수집하고 결과를 실제 업무에 활용하는 것이 중요합니다.</p></div>
+<div class="grid three"><article class="mini-card"><div class="mini-icon">01</div><h3>Google Forms</h3><p>설문·신청서 문항 제작, 링크 공유, 응답 수집</p></article><article class="mini-card"><div class="mini-icon">02</div><h3>Google Sheets</h3><p>응답 보관, 분류·집계·차트, Excel 다운로드</p></article><article class="mini-card"><div class="mini-icon">03</div><h3>Gemini</h3><p>질문 초안, 분석·시각화 요청, 결과 보고문 작성</p></article></div>
+<h3 class="subhead">질문 유형 6가지</h3><div class="table-wrap"><table class=""><thead><tr><th>유형</th><th>응답 방식</th><th>활용 예시</th></tr></thead><tbody><tr><td>객관식</td><td>하나 선택</td><td>전체 만족도</td></tr><tr><td>체크박스</td><td>복수 선택</td><td>희망 교육 내용</td></tr><tr><td>선형 배율</td><td>1~5점 평가</td><td>설명의 이해도</td></tr><tr><td>단답형</td><td>짧은 글 입력</td><td>도움이 된 기능</td></tr><tr><td>장문형</td><td>자유롭게 작성</td><td>개선 의견</td></tr><tr><td>드롭다운</td><td>목록에서 한 가지 선택</td><td>선호 시간대</td></tr></tbody></table></div><h3 class="subhead">좋은 설문을 만드는 4가지 원칙</h3><div class="grid two"><div class="mini-card"><strong>목적이 명확해야 해요</strong><p>결과로 무엇을 결정할지 먼저 생각합니다.</p></div><div class="mini-card"><strong>짧고 한 번에 한 가지</strong><p>질문 하나에 두 가지 내용을 섞지 않습니다.</p></div><div class="mini-card"><strong>선택지는 쉽게 구분</strong><p>복잡하거나 겹치는 선택지는 줄입니다.</p></div><div class="mini-card"><strong>개인정보는 최소한만</strong><p>익명 실습에서는 이름·전화번호를 묻지 않습니다.</p></div></div>
+<div class="notice"><strong>중요한 자동화 구분</strong> Google Forms의 새로운 응답은 연결된 Sheets에 기록될 수 있지만, Gemini가 작성한 분석문까지 자동으로 갱신되는 것은 아닙니다. 원본과 연결된 계산·차트인지 확인해야 합니다.</div>
+<h3 class="subhead">프롬프트 작성 공식</h3><div class="flow-line"><span>역할</span><b>＋</b><span>목표</span><b>＋</b><span>자료</span><b>＋</b><span>결과물</span><b>＋</b><span>조건</span></div></section><section class="lesson" id="survey" data-index="02"><div class="section-title"><span class="eyebrow">PART 02 · 필수 프로젝트</span><h2>AI로 교육 만족도 설문 만들기</h2><p>「생성형 AI 실무교육 만족도 및 희망 교육 조사」를 기획해 Google Forms로 완성합니다.</p></div>
+<div class="pill-row"><span class="pill">대상: 성인 초보자</span><span class="pill">8문항</span><span class="pill">약 2분</span><span class="pill">익명 조사</span></div>
+<div class="prompt-card searchable" data-keywords="프롬프트 ① · AI로 만족도 설문 기획 너는 10년 경력의 평생교육 프로그램 기획자이자 설문 전문가야.
+성인 초보자 대상 「생성형 AI 업무자동화 실무」 교육의 만족도 설문을 만들어 줘.
+
+목적: 강의 만족도 확인, 어려웠던 내용 파악, 다음 교육 주제 선정.
+
+조건:
+1. 총 8문항 이내로 구성해 줘.
+2. 객관식·체크박스·선형 배율·장문형을 적절히 혼합해 줘.
+3. 성인 초보자가 읽기 쉬운 짧은 문장으로 작성해 줘.
+4. 한 질문에는 한 가지 내용만 물어봐 줘.
+5. 이름·전화번호 없이 익명으로 구성해 줘.
+6. 응답 예상 시간은 약 2분이야.
+7. 질문별 유형·선택지·필수 여부를 표시해 줘.
+8. Google Forms에 옮기기 좋은 순서로 제시해 줘.
+
+설문 제목과 짧은 안내문도 함께 작성해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ① · AI로 만족도 설문 기획</span><button class="small-button copy-button" type="button" data-copy="p01" aria-label="프롬프트 ① · AI로 만족도 설문 기획 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">너는 10년 경력의 평생교육 프로그램 기획자이자 설문 전문가야.
+성인 초보자 대상 「생성형 AI 업무자동화 실무」 교육의 만족도 설문을 만들어 줘.
+
+목적: 강의 만족도 확인, 어려웠던 내용 파악, 다음 교육 주제 선정.
+
+조건:
+1. 총 8문항 이내로 구성해 줘.
+2. 객관식·체크박스·선형 배율·장문형을 적절히 혼합해 줘.
+3. 성인 초보자가 읽기 쉬운 짧은 문장으로 작성해 줘.
+4. 한 질문에는 한 가지 내용만 물어봐 줘.
+5. 이름·전화번호 없이 익명으로 구성해 줘.
+6. 응답 예상 시간은 약 2분이야.
+7. 질문별 유형·선택지·필수 여부를 표시해 줘.
+8. Google Forms에 옮기기 좋은 순서로 제시해 줘.
+
+설문 제목과 짧은 안내문도 함께 작성해 줘.</pre></div>
+<h3 class="subhead">완성 설문 8문항 예시</h3><p class="muted">PPT 16~18장의 질문 흐름을 정리했습니다. ‘권장’ 필수 여부와 상세 선택지는 웹페이지 실습용 제안입니다.</p><div class="table-wrap"><table class=""><thead><tr><th>번호</th><th>설문 문항</th><th>질문 유형</th><th>권장 선택지 / 입력</th><th>권장</th></tr></thead><tbody><tr><td>1</td><td>전체적으로 교육에 만족하셨나요?</td><td>객관식</td><td>매우 만족 / 만족 / 보통 / 불만족 / 매우 불만족</td><td>필수</td></tr><tr><td>2</td><td>설명을 이해하기 쉬웠나요?</td><td>선형 배율</td><td>1점(매우 어려움) ~ 5점(매우 쉬움)</td><td>필수</td></tr><tr><td>3</td><td>실습 활동이 도움이 되었나요?</td><td>선형 배율</td><td>1점(전혀 도움 안 됨) ~ 5점(매우 도움 됨)</td><td>필수</td></tr><tr><td>4</td><td>가장 도움이 된 교육 내용은 무엇인가요?</td><td>객관식</td><td>AI 문서 작성 / 회의록 정리 / 발표자료 제작 / Google Sheets 자동화 / 기타</td><td>필수</td></tr><tr><td>5</td><td>어렵게 느낀 교육 내용은 무엇인가요?</td><td>체크박스</td><td>AI 문서 작성 / 회의록 정리 / 발표자료 제작 / Google Sheets 자동화</td><td>선택</td></tr><tr><td>6</td><td>배운 내용을 생활·업무에 활용할 생각이 있나요?</td><td>객관식</td><td>적극 활용 / 가끔 활용 / 잘 모르겠음 / 계획 없음</td><td>필수</td></tr><tr><td>7</td><td>다음에 배우고 싶은 주제는 무엇인가요?</td><td>체크박스</td><td>영상 제작 / AI 업무 비서 / 데이터 분석 / SNS 콘텐츠 / 생활 속 AI</td><td>선택</td></tr><tr><td>8</td><td>교육에 대한 의견을 자유롭게 적어 주세요.</td><td>장문형</td><td>자유 의견</td><td>선택</td></tr></tbody></table></div>
+<div class="inline-actions"><button class="small-button accent" type="button" data-download="questions">↓ 설문 문항 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="questions">⧉ 문항 표 복사</button></div>
+<div class="notice"><strong>실습 포인트</strong> 질문의 의미를 확인하고, 객관식·체크박스·선형 배율을 잘못 선택하지 않았는지 검토하세요. 이메일 수집 및 응답 제한 여부도 확인하세요.</div>
+<h3 class="subhead">Forms 안에 Gemini가 표시된다면</h3><p class="muted">Forms 안의 양식 생성 기능은 계정에 따라 제공 범위가 다를 수 있습니다. 없으면 일반 Gemini에서 질문을 생성해 Forms에 입력하면 됩니다.</p>
+<div class="prompt-card searchable" data-keywords="프롬프트 ② · Forms 안의 Gemini로 양식 생성(선택) 「생성형 AI 실무교육 만족도 및 희망 교육 조사」 양식을 만들어 줘.
+성인 초보자용 익명 설문이며 응답 시간은 약 2분, 총 8문항이야.
+전체 만족도·설명의 이해도·실습 도움 정도·도움이 된 내용·어려웠던 내용·활용 의향·다음 희망 주제·자유 의견을 포함해 줘.
+객관식·체크박스·선형 배율·장문형을 적절히 배치하고 이름·연락처는 묻지 마.
+
+양식을 만든 뒤 문항 유형과 필수 여부를 확인할 수 있도록 해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ② · Forms 안의 Gemini로 양식 생성(선택)</span><button class="small-button copy-button" type="button" data-copy="p02" aria-label="프롬프트 ② · Forms 안의 Gemini로 양식 생성(선택) 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">「생성형 AI 실무교육 만족도 및 희망 교육 조사」 양식을 만들어 줘.
+성인 초보자용 익명 설문이며 응답 시간은 약 2분, 총 8문항이야.
+전체 만족도·설명의 이해도·실습 도움 정도·도움이 된 내용·어려웠던 내용·활용 의향·다음 희망 주제·자유 의견을 포함해 줘.
+객관식·체크박스·선형 배율·장문형을 적절히 배치하고 이름·연락처는 묻지 마.
+
+양식을 만든 뒤 문항 유형과 필수 여부를 확인할 수 있도록 해 줘.</pre></div>
+<div class="link-row"><a class="external" href="https://forms.google.com" target="_blank" rel="noopener noreferrer">Google Forms 시작하기 ↗</a><a class="external" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Gemini 열기 ↗</a></div>
+</section><section class="lesson" id="collect" data-index="03"><div class="section-title"><span class="eyebrow">PART 03 · 응답 모으기</span><h2>설문 공유하고 테스트 응답 수집하기</h2><p>내가 만든 설문을 다른 사람에게 공유하고, 응답이 제대로 기록되는지 확인합니다.</p></div>
+<div class="flow-line"><span>설문 제작</span><b>→</b><span>게시</span><b>→</b><span>응답 링크</span><b>→</b><span>테스트 제출</span><b>→</b><span>응답 확인</span></div>
+<div class="grid two"><div class="mini-card"><strong>응답자 링크</strong><p>설문에 답하고 제출하는 용도입니다. 수업 Padlet이나 채팅에서 공유할 수 있습니다.</p></div><div class="mini-card"><strong>편집 권한</strong><p>설문 문항과 설정을 바꿀 수 있는 권한입니다. 응답자 링크와 구분해야 합니다.</p></div></div>
+<div class="mission"><span class="mission-title">실습 미션 · 서로 설문 응답하기</span><p>짝의 설문에 응답하고, Forms의 응답 탭에서 제출 건수가 증가했는지 확인해 보세요. 가능하면 설문당 3~5건의 테스트 응답을 확보합니다.</p><details class="answer"><summary>성공 기준 보기</summary><p>응답 건수가 증가하고, 제출된 선택지가 응답 화면에 나타나면 1차 성공입니다. 응답 수가 적으면 실제 집단 전체의 의견으로 일반화하지 않습니다.</p></details></div>
+<div class="notice"><strong>개인정보 유의</strong> 수업용 테스트는 익명·가상 정보로 진행합니다. 실제 연락처·개인 정보를 수집하는 운영용 신청서는 별도 목적과 권한을 검토해야 합니다.</div></section><section class="lesson" id="connect" data-index="04"><div class="section-title"><span class="eyebrow">PART 04 · Sheets 연결</span><h2>Forms의 응답이 Google Sheets에 쌓이게 하기</h2><p>응답이 하나 추가될 때마다 연결된 시트에 새 행이 생기는지 확인합니다.</p></div>
+<div class="flow-line"><span>Forms 응답 탭</span><b>→</b><span>응답 저장 위치</span><b>→</b><span>새 Sheets 파일</span><b>→</b><span>응답 누적</span></div>
+<div class="mini-card"><strong>연결된 응답 시트 예시</strong><div class="table-wrap"><table class=""><thead><tr><th>제출 시각</th><th>전체 만족도</th><th>도움이 된 내용</th></tr></thead><tbody><tr><td>10:02</td><td>매우 만족</td><td>Google Sheets</td></tr><tr><td>10:05</td><td>만족</td><td>회의록 정리</td></tr><tr><td>10:08</td><td>보통</td><td>문서 작성</td></tr></tbody></table></div></div>
+<div class="notice"><strong>원본 응답을 안전하게</strong> 연결된 원본 시트는 되도록 수정·삭제하지 않고, 통계와 차트는 별도의 분석 시트에서 작업합니다. Forms와 Sheets의 접근 권한도 각각 확인합니다.</div>
+<div class="mission"><span class="mission-title">도전 미션 · 새 응답 확인</span><p>Forms에서 테스트 응답을 한 건 더 제출하고 연결된 Sheets에 행이 새로 생기는지 확인해 보세요.</p><details class="answer"><summary>정답 확인</summary><p>Forms 응답 건수 증가 + 연결된 Sheets의 새 행 확인 = 연결 성공입니다.</p></details></div></section><section class="lesson" id="analysis" data-index="05"><div class="section-title"><span class="eyebrow">PART 05 · 핵심 자동화</span><h2>Gemini로 응답 분석하고 그래프 만들기</h2><p>Forms와 연결된 실제 응답을 분석하거나, 응답 수가 적을 때는 가상 응답 10건으로 연습합니다.</p></div>
+<div class="prompt-card searchable" data-keywords="프롬프트 ③ · 응답 데이터 자동 분석 너는 교육 만족도 데이터 분석 전문가야. 현재 Google Sheets의 설문 응답을 분석해 줘.
+
+1. 전체 응답 건수를 확인해 줘.
+2. 전체 만족도별 응답 건수와 비율을 계산해 줘.
+3. 설명의 이해도와 실습 도움 점수의 평균을 계산해 줘.
+4. 가장 도움이 된 교육 내용의 선택 순위를 정리해 줘.
+5. 어렵게 느낀 교육 내용의 선택 빈도를 정리해 줘.
+6. 다음에 배우고 싶은 주제의 선택 빈도를 정리해 줘.
+7. 자유 의견에서 반복되는 주제를 요약해 줘.
+
+체크박스 문항은 복수 응답이므로 사람 수와 선택 건수를 반드시 구분해 줘.
+원본 응답 시트는 수정하지 말고 별도의 요약 시트를 제안해 줘.
+데이터에 없는 질문이나 답변은 생성하지 마. 응답이 적다면 분석 한계를 알려 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ③ · 응답 데이터 자동 분석</span><button class="small-button copy-button" type="button" data-copy="p03" aria-label="프롬프트 ③ · 응답 데이터 자동 분석 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">너는 교육 만족도 데이터 분석 전문가야. 현재 Google Sheets의 설문 응답을 분석해 줘.
+
+1. 전체 응답 건수를 확인해 줘.
+2. 전체 만족도별 응답 건수와 비율을 계산해 줘.
+3. 설명의 이해도와 실습 도움 점수의 평균을 계산해 줘.
+4. 가장 도움이 된 교육 내용의 선택 순위를 정리해 줘.
+5. 어렵게 느낀 교육 내용의 선택 빈도를 정리해 줘.
+6. 다음에 배우고 싶은 주제의 선택 빈도를 정리해 줘.
+7. 자유 의견에서 반복되는 주제를 요약해 줘.
+
+체크박스 문항은 복수 응답이므로 사람 수와 선택 건수를 반드시 구분해 줘.
+원본 응답 시트는 수정하지 말고 별도의 요약 시트를 제안해 줘.
+데이터에 없는 질문이나 답변은 생성하지 마. 응답이 적다면 분석 한계를 알려 줘.</pre></div>
+<div class="prompt-card searchable" data-keywords="프롬프트 ④ · 분석 대시보드와 차트 현재 설문 분석 결과로 보기 쉬운 Google Sheets 대시보드를 만들어 줘.
+
+1. 전체 만족도는 막대그래프로 표시해 줘.
+2. 가장 도움이 된 교육 내용은 항목별 비교 그래프로 나타내 줘.
+3. 다음 희망 교육 주제는 항목별 선택 건수 그래프로 보여 줘.
+4. 전체 응답 수와 주요 수치를 화면 맨 위에 배치해 줘.
+5. 차트마다 알아보기 쉬운 제목을 붙여 줘.
+
+원본 응답 데이터는 변경하지 말고, 차트가 실제 데이터 범위를 참조하는지 확인해 줘.
+새 응답이 추가될 때 자동으로 갱신되는 구조인지 알려 줘. 그렇지 않다면 어떤 부분을 다시 갱신해야 하는지 설명해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ④ · 분석 대시보드와 차트</span><button class="small-button copy-button" type="button" data-copy="p04" aria-label="프롬프트 ④ · 분석 대시보드와 차트 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">현재 설문 분석 결과로 보기 쉬운 Google Sheets 대시보드를 만들어 줘.
+
+1. 전체 만족도는 막대그래프로 표시해 줘.
+2. 가장 도움이 된 교육 내용은 항목별 비교 그래프로 나타내 줘.
+3. 다음 희망 교육 주제는 항목별 선택 건수 그래프로 보여 줘.
+4. 전체 응답 수와 주요 수치를 화면 맨 위에 배치해 줘.
+5. 차트마다 알아보기 쉬운 제목을 붙여 줘.
+
+원본 응답 데이터는 변경하지 말고, 차트가 실제 데이터 범위를 참조하는지 확인해 줘.
+새 응답이 추가될 때 자동으로 갱신되는 구조인지 알려 줘. 그렇지 않다면 어떤 부분을 다시 갱신해야 하는지 설명해 줘.</pre></div>
+<h3 class="subhead">실습자료 · 교육용 가상 응답 10건</h3><p class="muted">PPT 48~49장의 가상 응답을 통합했습니다. 실제 Forms 응답과 혼합하지 말고 별도의 연습용 시트에 사용하세요.</p>
+<div class="inline-actions"><button class="small-button accent" type="button" data-download="responses">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="responses">⧉ 시트 붙여넣기용 표 복사</button></div>
+<div class="table-wrap"><table class=""><thead><tr><th>응답번호</th><th>전체 만족도</th><th>이해도(1~5)</th><th>실습 도움(1~5)</th><th>가장 도움이 된 내용</th><th>다음 희망 교육</th></tr></thead><tbody><tr><td>P01</td><td>매우 만족</td><td>5</td><td>5</td><td>Google Sheets</td><td>AI 업무 비서</td></tr><tr><td>P02</td><td>만족</td><td>4</td><td>5</td><td>회의록 정리</td><td>영상 제작</td></tr><tr><td>P03</td><td>매우 만족</td><td>5</td><td>5</td><td>Google Sheets</td><td>AI 업무 비서</td></tr><tr><td>P04</td><td>보통</td><td>3</td><td>3</td><td>문서 작성</td><td>SNS 콘텐츠</td></tr><tr><td>P05</td><td>만족</td><td>4</td><td>4</td><td>발표자료 제작</td><td>영상 제작</td></tr><tr><td>P06</td><td>만족</td><td>4</td><td>4</td><td>Google Sheets</td><td>AI 업무 비서</td></tr><tr><td>P07</td><td>매우 만족</td><td>5</td><td>5</td><td>회의록 정리</td><td>영상 제작</td></tr><tr><td>P08</td><td>보통</td><td>3</td><td>4</td><td>문서 작성</td><td>생활 속 AI</td></tr><tr><td>P09</td><td>만족</td><td>4</td><td>5</td><td>발표자료 제작</td><td>AI 업무 비서</td></tr><tr><td>P10</td><td>매우 만족</td><td>5</td><td>5</td><td>Google Sheets</td><td>AI 업무 비서</td></tr></tbody></table></div>
+<div class="stat-grid"><div class="stat"><small>응답 수</small><b>10건</b></div><div class="stat"><small>만족 이상</small><b>80%</b></div><div class="stat"><small>이해도 평균</small><b>4.2점</b></div><div class="stat"><small>실습 도움 평균</small><b>4.5점</b></div></div>
+<h3 class="subhead">검산용 만족도 분포</h3><div class="bar-chart" role="img" aria-label="매우 만족 4건, 만족 4건, 보통 2건, 불만족 0건, 매우 불만족 0건"><div><span>매우 만족</span><i style="--p:80%"></i><b>4</b></div><div><span>만족</span><i style="--p:80%"></i><b>4</b></div><div><span>보통</span><i style="--p:40%"></i><b>2</b></div><div><span>불만족</span><i style="--p:0%"></i><b>0</b></div><div><span>매우 불만족</span><i style="--p:0%"></i><b>0</b></div></div>
+<div class="mission"><span class="mission-title">도전 미션 · P11 응답 1건 추가</span><p><strong>P11 / 매우 만족 / 이해도 5 / 실습 도움 5 / Google Sheets / AI 업무 비서</strong>를 연습 시트에 추가하고 Gemini에게 통계를 다시 계산해 달라고 요청해 보세요.</p><button class="small-button" type="button" data-copy-data="p11">⧉ P11 한 행 복사</button><details class="answer"><summary>정답 확인</summary><p>전체 11건 · 매우 만족 5건 · 만족 4건 · 보통 2건 · 만족 이상 9건(<strong>약 81.8%</strong>)입니다.</p></details></div>
+<div class="notice"><strong>분석 시 주의</strong> 체크박스 문항은 한 사람이 여러 항목을 선택하므로 ‘선택 건수’와 ‘응답자 수’를 구분해야 합니다. 가상 응답 10건에는 원본 설문 8문항 중 일부 열만 포함되어 있으므로, 어려웠던 내용·자유 의견은 분석할 수 없습니다.</div>
+</section><section class="lesson" id="report" data-index="06"><div class="section-title"><span class="eyebrow">PART 06 · 보고서 완성</span><h2>AI로 결과 보고문 작성하기</h2><p>숫자와 의견을 한 페이지로 정리하고 다음 강좌 운영에 사용할 수 있는 보고서 초안을 완성합니다.</p></div>
+<div class="prompt-card searchable" data-keywords="프롬프트 ⑤ · 교육 만족도 결과 보고서 너는 평생교육 운영 성과 보고서를 작성하는 전문가야.
+현재 Google Sheets에 정리된 설문 분석을 바탕으로 「생성형 AI 실무교육 만족도 조사 결과 보고서」를 작성해 줘.
+
+구성:
+1. 조사 개요와 실제 응답자 수
+2. 핵심 결과 3가지
+3. 만족도와 주요 수치
+4. 가장 도움이 된 교육 내용
+5. 어려웠던 내용과 개선 의견
+6. 다음 교육 운영을 위한 제안 3가지
+
+A4 한 페이지 정도의 간결한 업무 보고 문체로 작성해 줘.
+확인된 사실과 AI가 제안한 개선안을 구분해 줘.
+실제 응답에 없는 자유 의견·수치·인용문을 만들지 마.
+표본이 작거나 가상 자료라면 그 한계를 분명하게 표시해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ⑤ · 교육 만족도 결과 보고서</span><button class="small-button copy-button" type="button" data-copy="p05" aria-label="프롬프트 ⑤ · 교육 만족도 결과 보고서 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">너는 평생교육 운영 성과 보고서를 작성하는 전문가야.
+현재 Google Sheets에 정리된 설문 분석을 바탕으로 「생성형 AI 실무교육 만족도 조사 결과 보고서」를 작성해 줘.
+
+구성:
+1. 조사 개요와 실제 응답자 수
+2. 핵심 결과 3가지
+3. 만족도와 주요 수치
+4. 가장 도움이 된 교육 내용
+5. 어려웠던 내용과 개선 의견
+6. 다음 교육 운영을 위한 제안 3가지
+
+A4 한 페이지 정도의 간결한 업무 보고 문체로 작성해 줘.
+확인된 사실과 AI가 제안한 개선안을 구분해 줘.
+실제 응답에 없는 자유 의견·수치·인용문을 만들지 마.
+표본이 작거나 가상 자료라면 그 한계를 분명하게 표시해 줘.</pre></div>
+<h3 class="subhead">결과 보고서 기본 구조</h3><div class="grid two"><div class="mini-card"><strong>01 · 조사 개요</strong><p>조사 목적, 응답자 수, 자료의 성격</p></div><div class="mini-card"><strong>02 · 핵심 결과</strong><p>만족도·평균 점수 등 확인된 숫자</p></div><div class="mini-card"><strong>03 · 상세 분석</strong><p>유익한 내용과 희망 주제의 빈도</p></div><div class="mini-card"><strong>04 · 개선 제안</strong><p>분석 결과에 근거한 다음 운영 방향</p></div></div>
+<div class="notice"><strong>보고서 검토</strong> ‘확인된 사실’과 ‘AI의 제안’을 구분하세요. 제공된 가상 10건에는 주관식 자유 의견이 없으므로 실제 작성된 의견처럼 인용해서는 안 됩니다.</div>
+<div class="link-row"><a class="external" href="https://docs.google.com" target="_blank" rel="noopener noreferrer">Google Docs에서 보고서 정리 ↗</a></div></section><section class="lesson" id="choices" data-index="07"><div class="section-title"><span class="eyebrow">PART 07 · 선택 실습 5가지</span><h2>생활·업무에 바로 쓰는 나만의 설문</h2><p>관심 있는 실습 한 가지를 선택하세요. 프롬프트와 예시 응답자료, 도전 미션, 정답 확인까지 제공합니다.</p></div>
+<div class="choice-guide"><strong>공통 실습 흐름</strong> Gemini로 질문 작성 → Forms 설문 구성 → 응답 수집 → Sheets에 기록 → Gemini 분석</div>
+<article class="option-card searchable" id="opt1" data-keywords="우리 동네 원데이 클래스 신청서 토요일 오전·오후 희망 시간대와 선호 교육 조사 정원 12명 · 가상 신청번호 · 개인정보 제외 너는 평생학습 프로그램 운영 담당자야.
+「AI·Canva 원데이 클래스」 Google Forms 신청서를 작성해 줘.
+
+모집 상황: 토요일 오전·오후 중 선호 시간대를 조사하며 정원은 12명이야.
+설문에 소개문, 희망 시간대(토요일 오전/오후), AI 경험 수준(처음/조금/익숙함), 배우고 싶은 내용(이미지 제작/홍보물 제작/생활 문서 만들기), 사전 요청사항을 넣어 줘.
+
+문항별 질문 유형·선택지·필수 여부를 표시하고 2분 안에 응답할 수 있게 해 줘.
+교육용 테스트는 가상 참가자번호를 사용하고 이름·전화번호 등 실제 개인정보는 제외해 줘.
+모집 정원 12명을 넘겼을 때 운영자가 확인할 사항도 알려 줘.">
+      <div class="option-heading"><div><span class="eyebrow">선택 실습 01 · 신청서</span><h3>우리 동네 원데이 클래스 신청서</h3><p>토요일 오전·오후 희망 시간대와 선호 교육 조사</p></div><span class="number-badge">01</span></div>
+      <div class="mini-card"><strong>실습 상황</strong><p>정원 12명 · 가상 신청번호 · 개인정보 제외</p></div>
+      <div class="prompt-card searchable" data-keywords="선택 ① · 우리 동네 원데이 클래스 신청서 너는 평생학습 프로그램 운영 담당자야.
+「AI·Canva 원데이 클래스」 Google Forms 신청서를 작성해 줘.
+
+모집 상황: 토요일 오전·오후 중 선호 시간대를 조사하며 정원은 12명이야.
+설문에 소개문, 희망 시간대(토요일 오전/오후), AI 경험 수준(처음/조금/익숙함), 배우고 싶은 내용(이미지 제작/홍보물 제작/생활 문서 만들기), 사전 요청사항을 넣어 줘.
+
+문항별 질문 유형·선택지·필수 여부를 표시하고 2분 안에 응답할 수 있게 해 줘.
+교육용 테스트는 가상 참가자번호를 사용하고 이름·전화번호 등 실제 개인정보는 제외해 줘.
+모집 정원 12명을 넘겼을 때 운영자가 확인할 사항도 알려 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 ① · 우리 동네 원데이 클래스 신청서</span><button class="small-button copy-button" type="button" data-copy="opt1" aria-label="선택 ① · 우리 동네 원데이 클래스 신청서 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">너는 평생학습 프로그램 운영 담당자야.
+「AI·Canva 원데이 클래스」 Google Forms 신청서를 작성해 줘.
+
+모집 상황: 토요일 오전·오후 중 선호 시간대를 조사하며 정원은 12명이야.
+설문에 소개문, 희망 시간대(토요일 오전/오후), AI 경험 수준(처음/조금/익숙함), 배우고 싶은 내용(이미지 제작/홍보물 제작/생활 문서 만들기), 사전 요청사항을 넣어 줘.
+
+문항별 질문 유형·선택지·필수 여부를 표시하고 2분 안에 응답할 수 있게 해 줘.
+교육용 테스트는 가상 참가자번호를 사용하고 이름·전화번호 등 실제 개인정보는 제외해 줘.
+모집 정원 12명을 넘겼을 때 운영자가 확인할 사항도 알려 줘.</pre></div>
+      <div class="inline-actions"><button class="small-button accent" type="button" data-download="opt1">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="opt1">⧉ 연습용 표 복사</button></div>
+      <div class="mission"><span class="mission-title">도전 미션</span><p>오전 3건 / 오후 2건에 맞도록 가상 응답을 분석해 보세요.</p><details class="answer"><summary>정답 · 확인 기준 보기</summary><p>AI 원데이 클래스 · 시간대별 선호 수 집계</p><p class="small muted">이 가상 응답 CSV는 웹페이지 실습을 위해 추가 제작한 예시이며, PPT의 도전 미션 수치와 일치하도록 구성했습니다.</p></details></div>
+    </article><article class="option-card searchable" id="opt2" data-keywords="여행 날짜 투표소 친구 6명의 참석 가능 날짜·여행 방식·교통수단 조사 후보일: 2026.12.05 · 12.12 · 12.19 친구 6명의 여행 일정 조율을 위한 Google Forms 설문을 만들어 줘.
+
+여행 후보 날짜는 2026년 12월 5일, 12일, 19일이야.
+참석 가능한 날짜를 모두 고를 수 있도록 체크박스를 사용해 줘.
+추가로 당일치기/1박 2일 선호, 자차/대중교통 선호, 예상 예산대, 자유 의견을 조사해 줘.
+
+복수 선택과 단일 선택 문항을 구분하고 쉬운 한국어로 구성해 줘.
+Sheets에 응답을 연결한 뒤 날짜별 선택 건수를 비교할 수 있는 분석 기준도 제안해 줘.">
+      <div class="option-heading"><div><span class="eyebrow">선택 실습 02 · 투표</span><h3>여행 날짜 투표소</h3><p>친구 6명의 참석 가능 날짜·여행 방식·교통수단 조사</p></div><span class="number-badge">02</span></div>
+      <div class="mini-card"><strong>실습 상황</strong><p>후보일: 2026.12.05 · 12.12 · 12.19</p></div>
+      <div class="prompt-card searchable" data-keywords="선택 ② · 여행 날짜 투표소 친구 6명의 여행 일정 조율을 위한 Google Forms 설문을 만들어 줘.
+
+여행 후보 날짜는 2026년 12월 5일, 12일, 19일이야.
+참석 가능한 날짜를 모두 고를 수 있도록 체크박스를 사용해 줘.
+추가로 당일치기/1박 2일 선호, 자차/대중교통 선호, 예상 예산대, 자유 의견을 조사해 줘.
+
+복수 선택과 단일 선택 문항을 구분하고 쉬운 한국어로 구성해 줘.
+Sheets에 응답을 연결한 뒤 날짜별 선택 건수를 비교할 수 있는 분석 기준도 제안해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 ② · 여행 날짜 투표소</span><button class="small-button copy-button" type="button" data-copy="opt2" aria-label="선택 ② · 여행 날짜 투표소 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">친구 6명의 여행 일정 조율을 위한 Google Forms 설문을 만들어 줘.
+
+여행 후보 날짜는 2026년 12월 5일, 12일, 19일이야.
+참석 가능한 날짜를 모두 고를 수 있도록 체크박스를 사용해 줘.
+추가로 당일치기/1박 2일 선호, 자차/대중교통 선호, 예상 예산대, 자유 의견을 조사해 줘.
+
+복수 선택과 단일 선택 문항을 구분하고 쉬운 한국어로 구성해 줘.
+Sheets에 응답을 연결한 뒤 날짜별 선택 건수를 비교할 수 있는 분석 기준도 제안해 줘.</pre></div>
+      <div class="inline-actions"><button class="small-button accent" type="button" data-download="opt2">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="opt2">⧉ 연습용 표 복사</button></div>
+      <div class="mission"><span class="mission-title">도전 미션</span><p>12월 5일 3건 / 12월 12일 5건 / 12월 19일 4건에 맞도록 가상 응답을 분석해 보세요.</p><details class="answer"><summary>정답 · 확인 기준 보기</summary><p>가장 선호된 날: 12월 12일 (선택 5건)</p><p class="small muted">이 가상 응답 CSV는 웹페이지 실습을 위해 추가 제작한 예시이며, PPT의 도전 미션 수치와 일치하도록 구성했습니다.</p></details></div>
+    </article><article class="option-card searchable" id="opt3" data-keywords="우리 모임 메뉴 결정전 10명이 원하는 식사 메뉴와 예상 예산 조사 한식 · 중식 · 일식 · 양식 10명 규모 모임의 메뉴를 결정하는 Google Forms 설문을 만들어 줘.
+
+한식·중식·일식·양식 중 가장 선호하는 메뉴 1개, 희망 예산대, 참석 여부, 추가 요청사항을 질문해 줘.
+총 5문항 이내, 응답 시간은 약 2분으로 구성해 줘.
+문항별 질문 유형·선택지·필수 여부를 표시해 줘.
+교육용 실습에서는 건강·알레르기 등 민감한 개인 정보는 수집하지 마.
+
+Google Sheets 연결 후 메뉴별 선택 건수와 그래프를 만드는 방법도 알려 줘.">
+      <div class="option-heading"><div><span class="eyebrow">선택 실습 03 · 투표</span><h3>우리 모임 메뉴 결정전</h3><p>10명이 원하는 식사 메뉴와 예상 예산 조사</p></div><span class="number-badge">03</span></div>
+      <div class="mini-card"><strong>실습 상황</strong><p>한식 · 중식 · 일식 · 양식</p></div>
+      <div class="prompt-card searchable" data-keywords="선택 ③ · 우리 모임 메뉴 결정전 10명 규모 모임의 메뉴를 결정하는 Google Forms 설문을 만들어 줘.
+
+한식·중식·일식·양식 중 가장 선호하는 메뉴 1개, 희망 예산대, 참석 여부, 추가 요청사항을 질문해 줘.
+총 5문항 이내, 응답 시간은 약 2분으로 구성해 줘.
+문항별 질문 유형·선택지·필수 여부를 표시해 줘.
+교육용 실습에서는 건강·알레르기 등 민감한 개인 정보는 수집하지 마.
+
+Google Sheets 연결 후 메뉴별 선택 건수와 그래프를 만드는 방법도 알려 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 ③ · 우리 모임 메뉴 결정전</span><button class="small-button copy-button" type="button" data-copy="opt3" aria-label="선택 ③ · 우리 모임 메뉴 결정전 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">10명 규모 모임의 메뉴를 결정하는 Google Forms 설문을 만들어 줘.
+
+한식·중식·일식·양식 중 가장 선호하는 메뉴 1개, 희망 예산대, 참석 여부, 추가 요청사항을 질문해 줘.
+총 5문항 이내, 응답 시간은 약 2분으로 구성해 줘.
+문항별 질문 유형·선택지·필수 여부를 표시해 줘.
+교육용 실습에서는 건강·알레르기 등 민감한 개인 정보는 수집하지 마.
+
+Google Sheets 연결 후 메뉴별 선택 건수와 그래프를 만드는 방법도 알려 줘.</pre></div>
+      <div class="inline-actions"><button class="small-button accent" type="button" data-download="opt3">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="opt3">⧉ 연습용 표 복사</button></div>
+      <div class="mission"><span class="mission-title">도전 미션</span><p>한식 4건 / 중식 3건 / 일식 2건 / 양식 1건에 맞도록 가상 응답을 분석해 보세요.</p><details class="answer"><summary>정답 · 확인 기준 보기</summary><p>1위: 한식 4건, 전체 10건</p><p class="small muted">이 가상 응답 CSV는 웹페이지 실습을 위해 추가 제작한 예시이며, PPT의 도전 미션 수치와 일치하도록 구성했습니다.</p></details></div>
+    </article><article class="option-card searchable" id="opt4" data-keywords="교육 참가 신청·준비물 조사 AI 기초교육 전에 계정·노트북 준비 여부 확인 모집 목표 20명 · 연습용 응답 10건 성인 초보자 대상 「생성형 AI 기초교육」 참가 준비 조사 양식을 만들어 줘.
+
+모집 목표는 20명이야.
+PC 사용 경험, Google 계정 보유 여부, 노트북 지참 여부, 희망 교육 내용, 사전 문의사항을 조사해 줘.
+연습에서는 이름·연락처 대신 P01 같은 가상 참가자번호만 사용해 줘.
+
+질문별 유형·선택지·필수 여부를 알려 줘.
+Sheets에서 신청 건수, 계정 미보유 인원, 노트북 미지참 인원을 확인할 수 있는 분석 항목도 제안해 줘.">
+      <div class="option-heading"><div><span class="eyebrow">선택 실습 04 · 업무용 신청</span><h3>교육 참가 신청·준비물 조사</h3><p>AI 기초교육 전에 계정·노트북 준비 여부 확인</p></div><span class="number-badge">04</span></div>
+      <div class="mini-card"><strong>실습 상황</strong><p>모집 목표 20명 · 연습용 응답 10건</p></div>
+      <div class="prompt-card searchable" data-keywords="선택 ④ · 교육 참가 신청·준비물 조사 성인 초보자 대상 「생성형 AI 기초교육」 참가 준비 조사 양식을 만들어 줘.
+
+모집 목표는 20명이야.
+PC 사용 경험, Google 계정 보유 여부, 노트북 지참 여부, 희망 교육 내용, 사전 문의사항을 조사해 줘.
+연습에서는 이름·연락처 대신 P01 같은 가상 참가자번호만 사용해 줘.
+
+질문별 유형·선택지·필수 여부를 알려 줘.
+Sheets에서 신청 건수, 계정 미보유 인원, 노트북 미지참 인원을 확인할 수 있는 분석 항목도 제안해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 ④ · 교육 참가 신청·준비물 조사</span><button class="small-button copy-button" type="button" data-copy="opt4" aria-label="선택 ④ · 교육 참가 신청·준비물 조사 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">성인 초보자 대상 「생성형 AI 기초교육」 참가 준비 조사 양식을 만들어 줘.
+
+모집 목표는 20명이야.
+PC 사용 경험, Google 계정 보유 여부, 노트북 지참 여부, 희망 교육 내용, 사전 문의사항을 조사해 줘.
+연습에서는 이름·연락처 대신 P01 같은 가상 참가자번호만 사용해 줘.
+
+질문별 유형·선택지·필수 여부를 알려 줘.
+Sheets에서 신청 건수, 계정 미보유 인원, 노트북 미지참 인원을 확인할 수 있는 분석 항목도 제안해 줘.</pre></div>
+      <div class="inline-actions"><button class="small-button accent" type="button" data-download="opt4">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="opt4">⧉ 연습용 표 복사</button></div>
+      <div class="mission"><span class="mission-title">도전 미션</span><p>Google 계정 미보유 3명 / 노트북 미지참 4명에 맞도록 가상 응답을 분석해 보세요.</p><details class="answer"><summary>정답 · 확인 기준 보기</summary><p>준비 안내가 필요한 사람을 항목별로 구분</p><p class="small muted">이 가상 응답 CSV는 웹페이지 실습을 위해 추가 제작한 예시이며, PPT의 도전 미션 수치와 일치하도록 구성했습니다.</p></details></div>
+    </article><article class="option-card searchable" id="opt5" data-keywords="우리 팀 업무 개선 아이디어 반복 업무를 조사해 AI 자동화 우선순위 찾기 사무·교육·행정 직원 8명 · 익명 응답 사무·교육·행정 직원 대상 「반복 업무 개선 아이디어 조사」를 만들어 줘.
+
+가상 직원 8명을 대상으로 가장 시간이 많이 걸리는 업무, 반복 빈도, 어려운 이유, AI로 자동화하고 싶은 분야, 예상 절약 시간, 자유 의견을 질문해 줘.
+8문항 이내의 익명 설문으로 객관식·체크박스·선형 배율을 알맞게 사용해 줘.
+민감한 사내 정보나 고객 개인정보를 입력하지 말라고 안내해 줘.
+
+Sheets에서 자동화 우선순위를 판단할 수 있는 분석 기준도 제안해 줘.
+응답자의 예상 절약 시간은 실제로 검증된 수치가 아닌 추정치임을 표시해 줘.">
+      <div class="option-heading"><div><span class="eyebrow">선택 실습 05 · 업무 개선</span><h3>우리 팀 업무 개선 아이디어</h3><p>반복 업무를 조사해 AI 자동화 우선순위 찾기</p></div><span class="number-badge">05</span></div>
+      <div class="mini-card"><strong>실습 상황</strong><p>사무·교육·행정 직원 8명 · 익명 응답</p></div>
+      <div class="prompt-card searchable" data-keywords="선택 ⑤ · 우리 팀 업무 개선 아이디어 사무·교육·행정 직원 대상 「반복 업무 개선 아이디어 조사」를 만들어 줘.
+
+가상 직원 8명을 대상으로 가장 시간이 많이 걸리는 업무, 반복 빈도, 어려운 이유, AI로 자동화하고 싶은 분야, 예상 절약 시간, 자유 의견을 질문해 줘.
+8문항 이내의 익명 설문으로 객관식·체크박스·선형 배율을 알맞게 사용해 줘.
+민감한 사내 정보나 고객 개인정보를 입력하지 말라고 안내해 줘.
+
+Sheets에서 자동화 우선순위를 판단할 수 있는 분석 기준도 제안해 줘.
+응답자의 예상 절약 시간은 실제로 검증된 수치가 아닌 추정치임을 표시해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 ⑤ · 우리 팀 업무 개선 아이디어</span><button class="small-button copy-button" type="button" data-copy="opt5" aria-label="선택 ⑤ · 우리 팀 업무 개선 아이디어 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">사무·교육·행정 직원 대상 「반복 업무 개선 아이디어 조사」를 만들어 줘.
+
+가상 직원 8명을 대상으로 가장 시간이 많이 걸리는 업무, 반복 빈도, 어려운 이유, AI로 자동화하고 싶은 분야, 예상 절약 시간, 자유 의견을 질문해 줘.
+8문항 이내의 익명 설문으로 객관식·체크박스·선형 배율을 알맞게 사용해 줘.
+민감한 사내 정보나 고객 개인정보를 입력하지 말라고 안내해 줘.
+
+Sheets에서 자동화 우선순위를 판단할 수 있는 분석 기준도 제안해 줘.
+응답자의 예상 절약 시간은 실제로 검증된 수치가 아닌 추정치임을 표시해 줘.</pre></div>
+      <div class="inline-actions"><button class="small-button accent" type="button" data-download="opt5">↓ 가상 응답 CSV 다운로드</button><button class="small-button" type="button" data-copy-data="opt5">⧉ 연습용 표 복사</button></div>
+      <div class="mission"><span class="mission-title">도전 미션</span><p>메일·공지 3 / 보고서 2 / 회의록 2 / 일정 1에 맞도록 가상 응답을 분석해 보세요.</p><details class="answer"><summary>정답 · 확인 기준 보기</summary><p>상위 분야: 메일·공지 → 보고서·회의록 공동 2위</p><p class="small muted">이 가상 응답 CSV는 웹페이지 실습을 위해 추가 제작한 예시이며, PPT의 도전 미션 수치와 일치하도록 구성했습니다.</p></details></div>
+    </article>
+<h3 class="subhead">선택 실습 공통 분석 프롬프트</h3><div class="prompt-card searchable" data-keywords="선택 실습 공통 · 결과 분석 현재 Google Sheets의 설문 응답 데이터를 분석해 줘.
+1. 전체 응답 수와 각 선택지의 건수를 정리해 줘.
+2. 가장 많이 선택된 항목과 적게 선택된 항목을 보여 줘.
+3. 복수 선택 문항은 사람 수와 항목별 선택 건수를 구분해 줘.
+4. 원본을 수정하지 말고 비교 차트와 요약표를 구성해 줘.
+5. 데이터에 없는 값은 만들지 말고 해석할 때 표본 규모를 알려 줘.
+6. 다음 업무에 활용할 수 있는 제안 2가지를 사실과 구분해 제시해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>선택 실습 공통 · 결과 분석</span><button class="small-button copy-button" type="button" data-copy="common_analysis" aria-label="선택 실습 공통 · 결과 분석 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">현재 Google Sheets의 설문 응답 데이터를 분석해 줘.
+1. 전체 응답 수와 각 선택지의 건수를 정리해 줘.
+2. 가장 많이 선택된 항목과 적게 선택된 항목을 보여 줘.
+3. 복수 선택 문항은 사람 수와 항목별 선택 건수를 구분해 줘.
+4. 원본을 수정하지 말고 비교 차트와 요약표를 구성해 줘.
+5. 데이터에 없는 값은 만들지 말고 해석할 때 표본 규모를 알려 줘.
+6. 다음 업무에 활용할 수 있는 제안 2가지를 사실과 구분해 제시해 줘.</pre></div></section><section class="lesson" id="advanced" data-index="08"><div class="section-title"><span class="eyebrow">PART 08 · 심화 프롬프트</span><h2>설문 품질 검토부터 다음 운영계획까지</h2><p>시간이 남거나 결과물을 더 완성도 있게 만들고 싶을 때 활용하세요.</p></div>
+<div class="prompt-card searchable" data-keywords="프롬프트 ⑥ · 설문 문항 검토 현재 작성한 설문 문항을 검토해 줘.
+1. 뜻이 모호한 질문
+2. 한 번에 두 가지를 묻는 질문
+3. 중복되는 문항
+4. 선택하기 어려운 선택지
+5. 불필요한 개인정보 요청
+
+개선 전·후 질문을 표로 비교하고, 수정 이유를 성인 초보자도 이해할 수 있도록 쉬운 말로 설명해 줘. 설문 목적은 유지해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ⑥ · 설문 문항 검토</span><button class="small-button copy-button" type="button" data-copy="p06" aria-label="프롬프트 ⑥ · 설문 문항 검토 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">현재 작성한 설문 문항을 검토해 줘.
+1. 뜻이 모호한 질문
+2. 한 번에 두 가지를 묻는 질문
+3. 중복되는 문항
+4. 선택하기 어려운 선택지
+5. 불필요한 개인정보 요청
+
+개선 전·후 질문을 표로 비교하고, 수정 이유를 성인 초보자도 이해할 수 있도록 쉬운 말로 설명해 줘. 설문 목적은 유지해 줘.</pre></div><div class="prompt-card searchable" data-keywords="프롬프트 ⑦ · 새 응답 반영하기 Google Forms에서 새 응답이 들어왔는지 현재 연결된 Google Sheets를 확인해 줘.
+최신 응답까지 포함해 전체 응답 수·선택지별 건수·비율·주요 의견을 다시 정리해 줘.
+이전 결과와 달라진 수치를 비교해 줘.
+원본 응답 시트는 수정하지 말고 실제로 확인 가능한 데이터만 사용해 줘.
+차트가 이전 데이터 범위를 참조한다면 수정이 필요한 부분도 알려 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ⑦ · 새 응답 반영하기</span><button class="small-button copy-button" type="button" data-copy="p07" aria-label="프롬프트 ⑦ · 새 응답 반영하기 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">Google Forms에서 새 응답이 들어왔는지 현재 연결된 Google Sheets를 확인해 줘.
+최신 응답까지 포함해 전체 응답 수·선택지별 건수·비율·주요 의견을 다시 정리해 줘.
+이전 결과와 달라진 수치를 비교해 줘.
+원본 응답 시트는 수정하지 말고 실제로 확인 가능한 데이터만 사용해 줘.
+차트가 이전 데이터 범위를 참조한다면 수정이 필요한 부분도 알려 줘.</pre></div><div class="prompt-card searchable" data-keywords="프롬프트 ⑧ · 다음 교육 운영계획 현재 설문의 만족도·어려웠던 내용·다음 희망 교육 주제를 근거로 다음 강좌의 운영 개선안을 제안해 줘.
+
+1. 반드시 유지할 요소 2가지
+2. 개선할 요소 3가지
+3. 다음 교육 주제 3가지
+4. 강의자료와 실습 운영에서 변경할 사항
+
+실제 응답으로 확인된 사실과 AI 제안을 구분해 줘.
+응답 수가 적은 경우 해석의 한계를 반영해 줘." >
+      <div class="block-top"><span class="prompt-label"><span class="dot"></span>프롬프트 ⑧ · 다음 교육 운영계획</span><button class="small-button copy-button" type="button" data-copy="p08" aria-label="프롬프트 ⑧ · 다음 교육 운영계획 복사">⧉ 프롬프트 복사</button></div>
+      <pre class="prompt-text">현재 설문의 만족도·어려웠던 내용·다음 희망 교육 주제를 근거로 다음 강좌의 운영 개선안을 제안해 줘.
+
+1. 반드시 유지할 요소 2가지
+2. 개선할 요소 3가지
+3. 다음 교육 주제 3가지
+4. 강의자료와 실습 운영에서 변경할 사항
+
+실제 응답으로 확인된 사실과 AI 제안을 구분해 줘.
+응답 수가 적은 경우 해석의 한계를 반영해 줘.</pre></div>
+</section><section class="lesson" id="finish" data-index="09"><div class="section-title"><span class="eyebrow">수업 마무리</span><h2>결과물 저장과 학습 체크</h2><p>설문 링크, 응답 시트, 분석 결과, 보고서와 Excel 파일을 확인합니다.</p></div>
+<div class="grid two"><div class="mini-card"><strong>Google Forms</strong><p>완성된 설문 링크</p></div><div class="mini-card"><strong>Google Sheets</strong><p>응답 원본 + 별도 분석 시트</p></div><div class="mini-card"><strong>분석 차트</strong><p>만족도·유익한 내용·희망 주제 시각화</p></div><div class="mini-card"><strong>업무 보고서</strong><p>한 페이지 요약과 Excel 백업 파일</p></div></div>
+<div class="download-path"><span>Google Sheets</span><b>→</b><span>파일</span><b>→</b><span>다운로드</span><b>→</b><span>Microsoft Excel(.xlsx)</span></div>
+<h3 class="subhead">수강생 체크리스트 <span id="progress">0 / 11</span></h3><div class="checklist"><label class="check-item"><input type="checkbox" data-check="0"><span>설문 목표와 응답 대상에 맞는 문항을 만들었다.</span></label><label class="check-item"><input type="checkbox" data-check="1"><span>객관식·체크박스·선형 배율·장문형을 구분했다.</span></label><label class="check-item"><input type="checkbox" data-check="2"><span>개인정보 수집·필수 응답 설정을 확인했다.</span></label><label class="check-item"><input type="checkbox" data-check="3"><span>Forms 설문을 게시하고 응답자 링크를 공유했다.</span></label><label class="check-item"><input type="checkbox" data-check="4"><span>테스트 응답을 제출하고 건수를 확인했다.</span></label><label class="check-item"><input type="checkbox" data-check="5"><span>Forms 응답을 Google Sheets에 연결했다.</span></label><label class="check-item"><input type="checkbox" data-check="6"><span>Gemini로 응답 수·비율·평균을 분석했다.</span></label><label class="check-item"><input type="checkbox" data-check="7"><span>원본 응답을 보존하고 별도 분석 결과를 만들었다.</span></label><label class="check-item"><input type="checkbox" data-check="8"><span>Gemini로 차트 또는 보고서를 작성했다.</span></label><label class="check-item"><input type="checkbox" data-check="9"><span>선택 실습 1개를 완료하거나 실습자료를 분석했다.</span></label><label class="check-item"><input type="checkbox" data-check="10"><span>Excel(.xlsx)로 내려받아 파일을 다시 열어 보았다.</span></label></div>
+<div class="inline-actions"><button type="button" class="small-button" id="reset-checks">↻ 체크 초기화</button><button type="button" class="small-button" id="print-from-finish">⎙ 인쇄·PDF로 저장</button></div>
+<div class="notice"><strong>Plan A·B·C·D</strong> 기본: 설문 → 응답 → 분석 → 보고서 / Forms Gemini 미지원: 일반 Gemini로 질문 작성 / 응답 부족: 제공된 10건 사용 / 빠른 수강생: 선택 실습과 품질 검토까지 확장</div>
+<h3 class="subhead">참고 자료 · Google 공식 도움말 (PPT 85장 출처)</h3><div class="refs"><a href="https://support.google.com/docs/answer/6281888" target="_blank" rel="noopener noreferrer">Google Forms 사용 시작 ↗</a><a href="https://support.google.com/docs/answer/2839588" target="_blank" rel="noopener noreferrer">양식 게시·응답자 공유 ↗</a><a href="https://support.google.com/docs/answer/2917686" target="_blank" rel="noopener noreferrer">Forms 응답을 Sheets에 저장 ↗</a><a href="https://support.google.com/docs/answer/16346789" target="_blank" rel="noopener noreferrer">Google Forms의 Gemini 기능 ↗</a></div>
+</section><footer style="text-align:center;color:#8893aa;font-size:12px;padding:12px">7차시 · Google Forms × Gemini × Google Sheets | 교육용 실습자료</footer></div></main></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="page-data" type="application/json">{"prompts": {"p01": "너는 10년 경력의 평생교육 프로그램 기획자이자 설문 전문가야.\n성인 초보자 대상 「생성형 AI 업무자동화 실무」 교육의 만족도 설문을 만들어 줘.\n\n목적: 강의 만족도 확인, 어려웠던 내용 파악, 다음 교육 주제 선정.\n\n조건:\n1. 총 8문항 이내로 구성해 줘.\n2. 객관식·체크박스·선형 배율·장문형을 적절히 혼합해 줘.\n3. 성인 초보자가 읽기 쉬운 짧은 문장으로 작성해 줘.\n4. 한 질문에는 한 가지 내용만 물어봐 줘.\n5. 이름·전화번호 없이 익명으로 구성해 줘.\n6. 응답 예상 시간은 약 2분이야.\n7. 질문별 유형·선택지·필수 여부를 표시해 줘.\n8. Google Forms에 옮기기 좋은 순서로 제시해 줘.\n\n설문 제목과 짧은 안내문도 함께 작성해 줘.", "p02": "「생성형 AI 실무교육 만족도 및 희망 교육 조사」 양식을 만들어 줘.\n성인 초보자용 익명 설문이며 응답 시간은 약 2분, 총 8문항이야.\n전체 만족도·설명의 이해도·실습 도움 정도·도움이 된 내용·어려웠던 내용·활용 의향·다음 희망 주제·자유 의견을 포함해 줘.\n객관식·체크박스·선형 배율·장문형을 적절히 배치하고 이름·연락처는 묻지 마.\n\n양식을 만든 뒤 문항 유형과 필수 여부를 확인할 수 있도록 해 줘.", "p03": "너는 교육 만족도 데이터 분석 전문가야. 현재 Google Sheets의 설문 응답을 분석해 줘.\n\n1. 전체 응답 건수를 확인해 줘.\n2. 전체 만족도별 응답 건수와 비율을 계산해 줘.\n3. 설명의 이해도와 실습 도움 점수의 평균을 계산해 줘.\n4. 가장 도움이 된 교육 내용의 선택 순위를 정리해 줘.\n5. 어렵게 느낀 교육 내용의 선택 빈도를 정리해 줘.\n6. 다음에 배우고 싶은 주제의 선택 빈도를 정리해 줘.\n7. 자유 의견에서 반복되는 주제를 요약해 줘.\n\n체크박스 문항은 복수 응답이므로 사람 수와 선택 건수를 반드시 구분해 줘.\n원본 응답 시트는 수정하지 말고 별도의 요약 시트를 제안해 줘.\n데이터에 없는 질문이나 답변은 생성하지 마. 응답이 적다면 분석 한계를 알려 줘.", "p04": "현재 설문 분석 결과로 보기 쉬운 Google Sheets 대시보드를 만들어 줘.\n\n1. 전체 만족도는 막대그래프로 표시해 줘.\n2. 가장 도움이 된 교육 내용은 항목별 비교 그래프로 나타내 줘.\n3. 다음 희망 교육 주제는 항목별 선택 건수 그래프로 보여 줘.\n4. 전체 응답 수와 주요 수치를 화면 맨 위에 배치해 줘.\n5. 차트마다 알아보기 쉬운 제목을 붙여 줘.\n\n원본 응답 데이터는 변경하지 말고, 차트가 실제 데이터 범위를 참조하는지 확인해 줘.\n새 응답이 추가될 때 자동으로 갱신되는 구조인지 알려 줘. 그렇지 않다면 어떤 부분을 다시 갱신해야 하는지 설명해 줘.", "p05": "너는 평생교육 운영 성과 보고서를 작성하는 전문가야.\n현재 Google Sheets에 정리된 설문 분석을 바탕으로 「생성형 AI 실무교육 만족도 조사 결과 보고서」를 작성해 줘.\n\n구성:\n1. 조사 개요와 실제 응답자 수\n2. 핵심 결과 3가지\n3. 만족도와 주요 수치\n4. 가장 도움이 된 교육 내용\n5. 어려웠던 내용과 개선 의견\n6. 다음 교육 운영을 위한 제안 3가지\n\nA4 한 페이지 정도의 간결한 업무 보고 문체로 작성해 줘.\n확인된 사실과 AI가 제안한 개선안을 구분해 줘.\n실제 응답에 없는 자유 의견·수치·인용문을 만들지 마.\n표본이 작거나 가상 자료라면 그 한계를 분명하게 표시해 줘.", "p06": "현재 작성한 설문 문항을 검토해 줘.\n1. 뜻이 모호한 질문\n2. 한 번에 두 가지를 묻는 질문\n3. 중복되는 문항\n4. 선택하기 어려운 선택지\n5. 불필요한 개인정보 요청\n\n개선 전·후 질문을 표로 비교하고, 수정 이유를 성인 초보자도 이해할 수 있도록 쉬운 말로 설명해 줘. 설문 목적은 유지해 줘.", "p07": "Google Forms에서 새 응답이 들어왔는지 현재 연결된 Google Sheets를 확인해 줘.\n최신 응답까지 포함해 전체 응답 수·선택지별 건수·비율·주요 의견을 다시 정리해 줘.\n이전 결과와 달라진 수치를 비교해 줘.\n원본 응답 시트는 수정하지 말고 실제로 확인 가능한 데이터만 사용해 줘.\n차트가 이전 데이터 범위를 참조한다면 수정이 필요한 부분도 알려 줘.", "p08": "현재 설문의 만족도·어려웠던 내용·다음 희망 교육 주제를 근거로 다음 강좌의 운영 개선안을 제안해 줘.\n\n1. 반드시 유지할 요소 2가지\n2. 개선할 요소 3가지\n3. 다음 교육 주제 3가지\n4. 강의자료와 실습 운영에서 변경할 사항\n\n실제 응답으로 확인된 사실과 AI 제안을 구분해 줘.\n응답 수가 적은 경우 해석의 한계를 반영해 줘.", "opt1": "너는 평생학습 프로그램 운영 담당자야.\n「AI·Canva 원데이 클래스」 Google Forms 신청서를 작성해 줘.\n\n모집 상황: 토요일 오전·오후 중 선호 시간대를 조사하며 정원은 12명이야.\n설문에 소개문, 희망 시간대(토요일 오전/오후), AI 경험 수준(처음/조금/익숙함), 배우고 싶은 내용(이미지 제작/홍보물 제작/생활 문서 만들기), 사전 요청사항을 넣어 줘.\n\n문항별 질문 유형·선택지·필수 여부를 표시하고 2분 안에 응답할 수 있게 해 줘.\n교육용 테스트는 가상 참가자번호를 사용하고 이름·전화번호 등 실제 개인정보는 제외해 줘.\n모집 정원 12명을 넘겼을 때 운영자가 확인할 사항도 알려 줘.", "opt2": "친구 6명의 여행 일정 조율을 위한 Google Forms 설문을 만들어 줘.\n\n여행 후보 날짜는 2026년 12월 5일, 12일, 19일이야.\n참석 가능한 날짜를 모두 고를 수 있도록 체크박스를 사용해 줘.\n추가로 당일치기/1박 2일 선호, 자차/대중교통 선호, 예상 예산대, 자유 의견을 조사해 줘.\n\n복수 선택과 단일 선택 문항을 구분하고 쉬운 한국어로 구성해 줘.\nSheets에 응답을 연결한 뒤 날짜별 선택 건수를 비교할 수 있는 분석 기준도 제안해 줘.", "opt3": "10명 규모 모임의 메뉴를 결정하는 Google Forms 설문을 만들어 줘.\n\n한식·중식·일식·양식 중 가장 선호하는 메뉴 1개, 희망 예산대, 참석 여부, 추가 요청사항을 질문해 줘.\n총 5문항 이내, 응답 시간은 약 2분으로 구성해 줘.\n문항별 질문 유형·선택지·필수 여부를 표시해 줘.\n교육용 실습에서는 건강·알레르기 등 민감한 개인 정보는 수집하지 마.\n\nGoogle Sheets 연결 후 메뉴별 선택 건수와 그래프를 만드는 방법도 알려 줘.", "opt4": "성인 초보자 대상 「생성형 AI 기초교육」 참가 준비 조사 양식을 만들어 줘.\n\n모집 목표는 20명이야.\nPC 사용 경험, Google 계정 보유 여부, 노트북 지참 여부, 희망 교육 내용, 사전 문의사항을 조사해 줘.\n연습에서는 이름·연락처 대신 P01 같은 가상 참가자번호만 사용해 줘.\n\n질문별 유형·선택지·필수 여부를 알려 줘.\nSheets에서 신청 건수, 계정 미보유 인원, 노트북 미지참 인원을 확인할 수 있는 분석 항목도 제안해 줘.", "opt5": "사무·교육·행정 직원 대상 「반복 업무 개선 아이디어 조사」를 만들어 줘.\n\n가상 직원 8명을 대상으로 가장 시간이 많이 걸리는 업무, 반복 빈도, 어려운 이유, AI로 자동화하고 싶은 분야, 예상 절약 시간, 자유 의견을 질문해 줘.\n8문항 이내의 익명 설문으로 객관식·체크박스·선형 배율을 알맞게 사용해 줘.\n민감한 사내 정보나 고객 개인정보를 입력하지 말라고 안내해 줘.\n\nSheets에서 자동화 우선순위를 판단할 수 있는 분석 기준도 제안해 줘.\n응답자의 예상 절약 시간은 실제로 검증된 수치가 아닌 추정치임을 표시해 줘.", "common_analysis": "현재 Google Sheets의 설문 응답 데이터를 분석해 줘.\n1. 전체 응답 수와 각 선택지의 건수를 정리해 줘.\n2. 가장 많이 선택된 항목과 적게 선택된 항목을 보여 줘.\n3. 복수 선택 문항은 사람 수와 항목별 선택 건수를 구분해 줘.\n4. 원본을 수정하지 말고 비교 차트와 요약표를 구성해 줘.\n5. 데이터에 없는 값은 만들지 말고 해석할 때 표본 규모를 알려 줘.\n6. 다음 업무에 활용할 수 있는 제안 2가지를 사실과 구분해 제시해 줘."}, "questions": [["번호", "문항", "유형", "선택지/설명", "필수 여부"], ["1", "전체적으로 교육에 만족하셨나요?", "객관식", "매우 만족 / 만족 / 보통 / 불만족 / 매우 불만족", "필수"], ["2", "설명을 이해하기 쉬웠나요?", "선형 배율", "1점(매우 어려움) ~ 5점(매우 쉬움)", "필수"], ["3", "실습 활동이 도움이 되었나요?", "선형 배율", "1점(전혀 도움 안 됨) ~ 5점(매우 도움 됨)", "필수"], ["4", "가장 도움이 된 교육 내용은 무엇인가요?", "객관식", "AI 문서 작성 / 회의록 정리 / 발표자료 제작 / Google Sheets 자동화 / 기타", "필수"], ["5", "어렵게 느낀 교육 내용은 무엇인가요?", "체크박스", "AI 문서 작성 / 회의록 정리 / 발표자료 제작 / Google Sheets 자동화", "선택"], ["6", "배운 내용을 생활·업무에 활용할 생각이 있나요?", "객관식", "적극 활용 / 가끔 활용 / 잘 모르겠음 / 계획 없음", "필수"], ["7", "다음에 배우고 싶은 주제는 무엇인가요?", "체크박스", "영상 제작 / AI 업무 비서 / 데이터 분석 / SNS 콘텐츠 / 생활 속 AI", "선택"], ["8", "교육에 대한 의견을 자유롭게 적어 주세요.", "장문형", "자유 의견", "선택"]], "responses": [["응답번호", "전체 만족도", "이해도(1~5)", "실습 도움(1~5)", "가장 도움이 된 내용", "다음 희망 교육"], ["P01", "매우 만족", 5, 5, "Google Sheets", "AI 업무 비서"], ["P02", "만족", 4, 5, "회의록 정리", "영상 제작"], ["P03", "매우 만족", 5, 5, "Google Sheets", "AI 업무 비서"], ["P04", "보통", 3, 3, "문서 작성", "SNS 콘텐츠"], ["P05", "만족", 4, 4, "발표자료 제작", "영상 제작"], ["P06", "만족", 4, 4, "Google Sheets", "AI 업무 비서"], ["P07", "매우 만족", 5, 5, "회의록 정리", "영상 제작"], ["P08", "보통", 3, 4, "문서 작성", "생활 속 AI"], ["P09", "만족", 4, 5, "발표자료 제작", "AI 업무 비서"], ["P10", "매우 만족", 5, 5, "Google Sheets", "AI 업무 비서"]], "p11": [["P11", "매우 만족", 5, 5, "Google Sheets", "AI 업무 비서"]], "optional": {"opt1": [["참가번호", "희망 시간대", "AI 경험", "희망 내용"], ["P01", "토요일 오전", "처음", "이미지 제작"], ["P02", "토요일 오전", "조금", "홍보물 제작"], ["P03", "토요일 오후", "처음", "생활 문서 만들기"], ["P04", "토요일 오전", "조금", "이미지 제작"], ["P05", "토요일 오후", "익숙함", "홍보물 제작"]], "opt2": [["참가번호", "참석 가능한 날짜(복수)", "여행 방식", "교통수단"], ["P01", "12/5, 12/12, 12/19", "1박 2일", "대중교통"], ["P02", "12/12, 12/19", "당일치기", "자차"], ["P03", "12/5, 12/12", "1박 2일", "자차"], ["P04", "12/12, 12/19", "당일치기", "대중교통"], ["P05", "12/5, 12/19", "1박 2일", "자차"], ["P06", "12/12", "당일치기", "대중교통"]], "opt3": [["참가번호", "메뉴 선호", "참석 여부"], ["P01", "한식", "참석"], ["P02", "중식", "참석"], ["P03", "한식", "참석"], ["P04", "일식", "참석"], ["P05", "중식", "참석"], ["P06", "한식", "참석"], ["P07", "양식", "참석"], ["P08", "일식", "참석"], ["P09", "한식", "참석"], ["P10", "중식", "참석"]], "opt4": [["참가번호", "PC 경험", "Google 계정 보유", "노트북 지참"], ["P01", "처음", "예", "예"], ["P02", "기초", "아니요", "예"], ["P03", "기초", "예", "아니요"], ["P04", "익숙함", "예", "예"], ["P05", "처음", "아니요", "아니요"], ["P06", "기초", "예", "예"], ["P07", "기초", "예", "아니요"], ["P08", "처음", "아니요", "예"], ["P09", "익숙함", "예", "예"], ["P10", "기초", "예", "아니요"]], "opt5": [["응답번호", "개선 희망 업무", "반복 빈도", "주당 절약 예상 시간(분, 추정)"], ["P01", "메일·공지 작성", "매일", 60], ["P02", "보고서 작성", "매주", 45], ["P03", "회의록 정리", "매주", 90], ["P04", "메일·공지 작성", "매일", 50], ["P05", "일정 관리", "매일", 30], ["P06", "보고서 작성", "매주", 60], ["P07", "메일·공지 작성", "매일", 40], ["P08", "회의록 정리", "매주", 60]]}}</script>
+<script>
+(function(){'use strict';
+const data=JSON.parse(document.getElementById('page-data').textContent);
+let toastTimer;
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}
+function tsv(rows){return rows.map(row=>row.map(v=>String(v??'').replace(/\t/g,' ').replace(/\r?\n/g,' ')).join('\t')).join('\n')}
+async function copyText(value,button){try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(value);else throw new Error('fallback')}catch(e){const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.focus();t.select();try{if(!document.execCommand('copy'))throw Error('copy denied')}catch(x){t.remove();toast('클립보드 복사가 차단되었습니다. 아래 텍스트를 직접 선택해 주세요.');return}t.remove()}
+const prev=button?button.textContent:'';if(button){button.textContent='✓ 복사 완료';button.classList.add('copied');setTimeout(()=>{button.textContent=prev;button.classList.remove('copied')},1700)}toast('복사했습니다. Gemini 또는 Google Sheets에 붙여넣으세요.')}
+function filename(key){const m={questions:'7차시_만족도설문_8문항.csv',responses:'7차시_가상만족도응답_10건.csv',opt1:'7차시_선택1_원데이클래스.csv',opt2:'7차시_선택2_여행날짜.csv',opt3:'7차시_선택3_모임메뉴.csv',opt4:'7차시_선택4_교육준비.csv',opt5:'7차시_선택5_업무개선.csv'};return m[key]||'7차시_자료.csv'}
+function rows(key){if(key==='questions')return data.questions;if(key==='responses')return data.responses;if(key==='p11')return data.p11;return data.optional[key]}
+function download(name,content,type='text/plain;charset=utf-8'){const blob=new Blob(['\ufeff',content],{type});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function csvText(rowList){return rowList.map(r=>r.map(value=>{const text=String(value??'');return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text}).join(',')).join('\r\n')}
+function downloadRows(key){download(filename(key),csvText(rows(key)),'text/csv;charset=utf-8');toast('연습용 CSV를 다운로드했습니다.')}
+function downloadPrompts(){const ordered=['p01','p02','p03','p04','p05','opt1','opt2','opt3','opt4','opt5','common_analysis','p06','p07','p08'];const all=ordered.map(k=>{const x=document.querySelector('[data-copy="'+k+'"]')?.closest('.prompt-card');const title=x?.querySelector('.prompt-label')?.textContent?.trim()||k;return '# '+title+'\n\n'+data.prompts[k]}).join('\n\n'+'='.repeat(58)+'\n\n');download('7차시_전체실습프롬프트.txt',all);toast('전체 프롬프트 TXT를 다운로드했습니다.')}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.copy){copyText(data.prompts[b.dataset.copy],b)}else if(b.dataset.copyData){copyText(tsv(rows(b.dataset.copyData)),b)}else if(b.dataset.download){downloadRows(b.dataset.download)}});
+document.getElementById('download-prompts').addEventListener('click',downloadPrompts);document.getElementById('download-main').addEventListener('click',()=>downloadRows('responses'));document.getElementById('print-page').addEventListener('click',()=>window.print());document.getElementById('print-from-finish').addEventListener('click',()=>window.print());
+document.getElementById('download-all').addEventListener('click',()=>{
+const parts=['7차시 Google Forms × Gemini × Google Sheets | 전체 수업자료','', '■ 필수 설문 8문항',tsv(data.questions),'','■ 분석용 가상 응답 10건',tsv(data.responses),''];
+Object.keys(data.optional).forEach(k=>{parts.push('■ 선택 실습 '+k+' 가상 자료');parts.push(tsv(data.optional[k]));parts.push('')});
+Object.keys(data.prompts).forEach(k=>{parts.push('■ '+k+' · 프롬프트');parts.push(data.prompts[k]);parts.push('')});
+download('7차시_전체수업자료_프롬프트.txt',parts.join('\n'));toast('전체 자료 TXT를 다운로드했습니다.');});
+const search=document.getElementById('search');const output=document.getElementById('search-result');let delay;search.addEventListener('input',()=>{clearTimeout(delay);delay=setTimeout(()=>{const q=search.value.trim().toLocaleLowerCase('ko');let n=0;document.querySelectorAll('.searchable').forEach(el=>{const match=!q||el.textContent.toLocaleLowerCase('ko').includes(q);el.classList.toggle('hidden-search',!match);if(match)n++});output.hidden=!q;output.textContent=q?'검색어: '+q+' · 일치하는 자료 '+n+'개':''},60)});
+let progressStore={};try{progressStore=JSON.parse(localStorage.getItem('lesson7-form-gemini-checks')||'{}')}catch(e){}
+const boxes=[...document.querySelectorAll('input[data-check]')];function count(){document.getElementById('progress').textContent=boxes.filter(x=>x.checked).length+' / '+boxes.length}
+boxes.forEach(box=>{box.checked=!!progressStore[box.dataset.check];box.addEventListener('change',()=>{progressStore[box.dataset.check]=box.checked;try{localStorage.setItem('lesson7-form-gemini-checks',JSON.stringify(progressStore))}catch(e){}count()})});count();document.getElementById('reset-checks').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);progressStore={};try{localStorage.removeItem('lesson7-form-gemini-checks')}catch(e){}count();toast('학습 체크를 초기화했습니다.')});
+const nav=[...document.querySelectorAll('.sidebar .nav-link')];function active(){const targets=nav.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);let current=targets[0];for(const t of targets)if(t.getBoundingClientRect().top<=140)current=t;nav.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current?.id))}window.addEventListener('scroll',active,{passive:true});active();
+})();
+</script></body></html>
